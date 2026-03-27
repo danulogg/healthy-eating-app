@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+/* Глобальні змінні (дизайн-токени) */
+:root {
+  /* Кольори для теми "Здорове харчування" */
+  --color-primary: #4CAF50; /* Приємний зелений */
+  --color-primary-dark: #388E3C;
+  --color-accent: #FFC107; /* Жовтий для акцентів */
+  --color-background: #F9FEF9; /* Світло-зеленуватий фон */
+  --color-text-main: #2C3E50;
+  
+  /* Шрифти та відступи */
+  --font-family-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+}
+
+/* Базові стилі для всього додатку */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+}
