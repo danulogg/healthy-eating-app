@@ -1,14 +1,25 @@
-export interface Category {
-  id: number;
+
+export enum MealType {
+  Breakfast = 'Сніданок',
+  Lunch = 'Обід',
+  Dinner = 'Вечеря',
+  Snack = 'Перекус',
+  Any = 'Будь-який час'
+}
+
+export interface Author {
   name: string;
+  expertRole: string; 
 }
 
 export interface NutritionTip {
-  id: number;
-  title: string;
-  shortDescription: string;
-  fullContent: string;
-  category: Category;
-  imageUrl?: string;
-  caloriesInfo?: number;
+  id: number;                           
+  title: string;                        
+  description: string;                  
+  imageUrl: string;                     
+  rating: number;                       
+  createdAt: Date;                      
+  mealType: MealType;                   
+  tags: string[];                       
+  author: Author;                       
 }

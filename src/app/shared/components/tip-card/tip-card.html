@@ -1,0 +1,22 @@
+<div class="card">
+  <img [src]="tip.imageUrl" [alt]="tip.title" class="card-image">
+  
+  <div class="card-content">
+    <h3>{{ tip.title }}</h3>
+    <p class="description">{{ tip.description }}</p>
+
+    <div class="details-row">
+      <span class="badge">{{ tip.mealType }}</span>
+      
+      <span class="date">{{ tip.createdAt | date:'dd.MM.yyyy' }}</span>
+    </div>
+
+    <div class="rating">
+      Рейтинг: <strong>{{ tip.rating | number:'1.1-1' }}</strong> / 5.0
+    </div>
+
+    <div class="author">
+      <em>Автор: {{ tip.author.name }} ({{ tip.author.expertRole }})</em>
+    </div>
+  </div>
+</div>

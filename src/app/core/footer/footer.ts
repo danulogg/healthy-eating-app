@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AppInfo } from '../../shared/models/appInfo'; // Імпортуємо інтерфейс
+import { AppInfo } from '../../shared/models/appInfo'; 
 
 @Component({
   selector: 'health-footer',
@@ -9,9 +9,9 @@ import { AppInfo } from '../../shared/models/appInfo'; // Імпортуємо �
   styleUrl: './footer.css'
 })
 export class Footer {
-  // Ініціалізуємо змінну, отримуючи поточний рік динамічно
+
   public footerConfig: AppInfo = {
     title: 'Поради щодо здорового харчування',
-    year: new Date().getFullYear() // Отримає 2026 (або поточний рік) автоматично
+    year: new Date().getFullYear() 
   };
 }

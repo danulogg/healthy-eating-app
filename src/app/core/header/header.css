@@ -1,0 +1,7 @@
+header {
+  background-color: var(--primary-color); /* Використовуємо глобальну змінну! */
+  color: white;
+  padding: var(--spacing-md);
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

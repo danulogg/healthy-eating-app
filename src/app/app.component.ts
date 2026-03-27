@@ -3,12 +3,15 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './core/header/header';
 import { Footer } from './core/footer/footer';
 
+import { TipList } from './features/tips/tip-list/tip-list'; 
+
 @Component({
   selector: 'health-root',
   standalone: true,
-  imports: [RouterOutlet, Header, Footer],
+  
+  imports: [RouterOutlet, Header, Footer, TipList], 
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.css'
 })
 export class AppComponent {
   title = 'healthy-eating-app';
