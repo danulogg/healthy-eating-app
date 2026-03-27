@@ -4,7 +4,10 @@
   <div class="cards-grid">
     @for (tip of tips; track tip.id) {
       
-      <health-tip-card [tip]="tip"></health-tip-card>
+      <health-tip-card 
+        [tip]="tip" 
+        (btnClick)="handleCardAction($event)">
+      </health-tip-card>
       
     } @empty {
       <p style="text-align: center;">Порад поки немає. Зайдіть пізніше!</p>

@@ -1,4 +1,3 @@
-
 export enum MealType {
   Breakfast = 'Сніданок',
   Lunch = 'Обід',
@@ -21,5 +20,7 @@ export interface NutritionTip {
   createdAt: Date;                      
   mealType: MealType;                   
   tags: string[];                       
-  author: Author;                       
+  author?: Author;      
+  isPopular: boolean;   
+  isAvailable: boolean; 
 }

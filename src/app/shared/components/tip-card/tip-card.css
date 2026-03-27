@@ -50,6 +50,12 @@
   font-weight: bold;
 }
 
+
+.badge-breakfast { background-color: #FFB74D; color: white; } 
+.badge-lunch { background-color: #4CAF50; color: white; }    
+.badge-dinner { background-color: #3F51B5; color: white; }   
+.badge-snack { background-color: #8BC34A; color: white; }    
+.badge-any { background-color: #9E9E9E; color: white; }      
 .date {
   color: #888;
   font-size: 0.85rem;
@@ -60,4 +66,66 @@
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid #eee;
+}
+
+
+.image-container {
+  position: relative;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #E91E63; 
+  color: white;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+
+.actions {
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color, #4CAF50);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #388E3C;
+}
+
+.btn-disabled {
+  background-color: #e0e0e0;
+  color: #9e9e9e;
+  cursor: not-allowed;
+}
+
+.popular-card {
+  border: 2px solid #FFC107; 
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.4); 
+  transform: scale(1.02); 
+}
+
+
+.popular-card:hover {
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.6);
+  transform: scale(1.04) translateY(-5px);
 }

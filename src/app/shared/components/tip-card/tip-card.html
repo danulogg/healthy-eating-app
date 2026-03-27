@@ -1,22 +1,36 @@
-<div class="card">
-  <img [src]="tip.imageUrl" [alt]="tip.title" class="card-image">
+<div class="card" [class.popular-card]="tip.isPopular">
+  <div class="image-container">
+    <img [src]="tip.imageUrl" [alt]="tip.title" class="card-image">
+    
+    @if (tip.isPopular) {
+      <span class="popular-badge">🔥 Топ порада</span>
+    }
+  </div>
   
   <div class="card-content">
     <h3>{{ tip.title }}</h3>
     <p class="description">{{ tip.description }}</p>
 
     <div class="details-row">
-      <span class="badge">{{ tip.mealType }}</span>
-      
+      @switch (tip.mealType) {
+        @case (MealType.Breakfast) { <span class="badge badge-breakfast">☀️ Сніданок</span> }
+        @case (MealType.Lunch) { <span class="badge badge-lunch">🍲 Обід</span> }
+        @case (MealType.Dinner) { <span class="badge badge-dinner">🌙 Вечеря</span> }
+        @case (MealType.Snack) { <span class="badge badge-snack">🍏 Перекус</span> }
+        @default { <span class="badge badge-any">🍽️ Будь-який час</span> }
+      }
       <span class="date">{{ tip.createdAt | date:'dd.MM.yyyy' }}</span>
     </div>
 
-    <div class="rating">
-      Рейтинг: <strong>{{ tip.rating | number:'1.1-1' }}</strong> / 5.0
-    </div>
+    <div class="rating">Рейтинг: <strong>{{ tip.rating | number:'1.1-1' }}</strong> / 5.0</div>
+    <div class="author"><em>Автор: {{ tip.author?.name }} ({{ tip.author?.expertRole }})</em></div>
 
-    <div class="author">
-      <em>Автор: {{ tip.author.name }} ({{ tip.author.expertRole }})</em>
+    <div class="actions">
+      @if (tip.isAvailable) {
+        <button class="btn btn-primary" (click)="onBtnClick()">Читати статтю</button>
+      } @else {
+        <button class="btn btn-disabled" disabled>Тимчасово недоступна</button>
+      }
     </div>
   </div>
 </div>
