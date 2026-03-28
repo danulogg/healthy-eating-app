@@ -1,16 +1,55 @@
 <div class="list-container">
   <h2 style="text-align: center; color: var(--text-color);">Усі поради</h2>
   
+  <div class="search-section">
+    <div class="filters-row">
+      <input 
+        #searchInput
+        type="text" 
+        class="search-input"
+        placeholder="Пошук порад..."
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="filterTips()"
+      >
+
+      <select 
+        class="category-select" 
+        [(ngModel)]="selectedMealType" 
+        (change)="filterTips()"
+      >
+        <option value="All">Всі категорії</option>
+        @for (type of mealTypes; track type) {
+          <option [value]="type">{{ type }}</option>
+        }
+      </select>
+
+      <button class="btn-reset" (click)="resetFilters(searchInput)">
+        Очистити
+      </button>
+    </div>
+
+    <p class="search-preview">
+      Результатів знайдено: <strong>{{ filteredTips.length }}</strong>
+    </p>
+
+    <p class="search-preview">
+      Ви шукаєте: 
+      <strong style="color: var(--primary-color, #4CAF50);">
+        {{ searchQuery }}
+      </strong>
+    </p>
+  </div>
+
   <div class="cards-grid">
-    @for (tip of tips; track tip.id) {
-      
+    @for (tip of filteredTips; track tip.id) {
       <health-tip-card 
         [tip]="tip" 
         (btnClick)="handleCardAction($event)">
       </health-tip-card>
-      
     } @empty {
-      <p style="text-align: center;">Порад поки немає. Зайдіть пізніше!</p>
+      <p style="text-align: center; width: 100%;">
+        За вашим запитом нічого не знайдено. Спробуйте інше слово!
+      </p>
     }
   </div>
 </div>
