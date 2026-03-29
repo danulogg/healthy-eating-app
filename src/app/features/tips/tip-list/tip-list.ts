@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms'; 
 
-import { NUTRITION_TIPS } from '../../../shared/mock-data';
 import { NutritionTip, MealType } from '../../../shared/models/tip.model'; 
 import { TipCard } from '../../../shared/components/tip-card/tip-card';
+import { TipService } from '../../../shared/services/tip.service'; 
 
 @Component({
   selector: 'health-tip-list',
@@ -12,38 +12,35 @@ import { TipCard } from '../../../shared/components/tip-card/tip-card';
   templateUrl: './tip-list.html',
   styleUrl: './tip-list.css'
 })
-export class TipList {
-  public allTips: NutritionTip[] = NUTRITION_TIPS;
-  public filteredTips: NutritionTip[] = this.allTips; 
+export class TipList implements OnInit {
+  
+  public filteredTips: NutritionTip[] = []; 
   
   public searchQuery: string = '';
   public selectedMealType: string = 'All';
-
   public mealTypes = Object.values(MealType);
 
+  private tipService = inject(TipService);
+
+  ngOnInit(): void {
+    this.filterTips();
+    console.log('Дані успішно завантажено з сервісу!');
+  }
+
   filterTips() {
-    const query = this.searchQuery.toLowerCase().trim();
-
-    this.filteredTips = this.allTips.filter(tip => {
-      const matchesSearch = tip.title.toLowerCase().includes(query);
-      
-      const matchesCategory = this.selectedMealType === 'All' || tip.mealType === this.selectedMealType;
-
-      return matchesSearch && matchesCategory;
-    });
+    this.filteredTips = this.tipService.filterTips(this.searchQuery, this.selectedMealType);
   }
 
   handleCardAction(id: number) {
-    console.log(`Користувач натиснув кнопку на статті з ID: ${id}`);
+    this.tipService.deleteTip(id); 
+    this.filterTips();             
+    console.log(`Пораду з ID ${id} видалено. Інтерфейс оновлено!`);
   }
 
-  // --- ДОДАВАТИ СЮДИ (Метод для Етапу 5) ---
   resetFilters(inputElement: HTMLInputElement) {
-    this.searchQuery = '';          // Очищаємо текст
-    this.selectedMealType = 'All';  // Скидаємо категорію
-    
-    this.filterTips();              // Оновлюємо список порад
-    
-    inputElement.focus();           // Повертаємо курсор в інпут
+    this.searchQuery = '';
+    this.selectedMealType = 'All';
+    this.filterTips();
+    inputElement.focus();
   }
 }
