@@ -3,8 +3,8 @@ import { NUTRITION_TIPS } from '../mock-data';
 
 import { NutritionTip, FilterOptions } from '../models/tip.model';
 
-import { BehaviorSubject, Observable } from 'rxjs';
-import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
+import { BehaviorSubject, Observable, of } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, delay } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -42,6 +42,13 @@ export class TipService {
 
   getAllTips(): Observable<NutritionTip[]> {
     return this.tips$;
+  }
+
+  getTipById(id: number | string): Observable<NutritionTip | undefined> {
+    const numericId = Number(id);
+    const tip = this.allTips.find(t => t.id === numericId);
+    
+    return of(tip).pipe(delay(1000));
   }
 
   deleteTip(id: number): void {

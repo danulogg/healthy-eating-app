@@ -9,7 +9,7 @@ import { TipList } from './features/tips/tip-list/tip-list';
   selector: 'health-root',
   standalone: true,
   
-  imports: [RouterOutlet, Header, Footer, TipList], 
+imports: [RouterOutlet, Header, Footer],
   templateUrl: './app.component.html',
   styleUrl: './app.css'
 })

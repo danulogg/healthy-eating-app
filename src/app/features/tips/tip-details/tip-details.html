@@ -1,0 +1,39 @@
+<div class="details-container">
+  
+  @if (tip$ | async; as tip) {
+
+    <button class="btn-back" routerLink="/">← Назад до списку</button>
+
+    <div class="tip-card-large">
+      
+      <div class="image-wrapper" style="background-color: #4CAF50; height: 150px; display: flex; align-items: center; justify-content: center; position: relative;">
+        <h1 style="color: white; margin: 0; font-size: 3rem;">{{ tip.title }}</h1>
+        <span class="badge">{{ tip.mealType }}</span>
+      </div>
+
+      <div class="content-wrapper">
+        <h2 class="title">{{ tip.title }}</h2>
+        <p class="date">📅 Детальна інформація про пораду</p>
+
+        <div class="author-box">
+          <p>✍️ Автор: <strong>{{ tip.author }}</strong></p>
+          <p>⭐ Рейтинг: <strong>{{ tip.rating || 'Немає оцінок' }}</strong></p>
+        </div>
+
+        <p class="description">
+          Це детальна сторінка поради. Тут можна вивести повний текст. <br><br>
+          Короткий опис: {{ tip.title }} — це чудовий вибір для категорії "{{ tip.mealType }}". 
+          Не забувайте слідкувати за своїм харчуванням!
+        </p>
+
+      </div>
+    </div>
+
+  } @else {
+    <div class="loading-state">
+      <div class="spinner">⏳</div>
+      <p>Завантажуємо детальну інформацію...</p>
+    </div>
+  }
+
+</div>

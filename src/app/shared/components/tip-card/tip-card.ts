@@ -1,23 +1,22 @@
-
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common'; 
-import { NutritionTip, MealType } from '../../models/tip.model';
+import { RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common'; 
+import { NutritionTip, MealType } from '../../models/tip.model'; 
 
 @Component({
   selector: 'health-tip-card',
   standalone: true,
-  imports: [DatePipe, DecimalPipe], 
+  imports: [RouterLink, CommonModule], 
   templateUrl: './tip-card.html',
   styleUrl: './tip-card.css'
 })
 export class TipCard {
-  @Input({ required: true }) tip!: NutritionTip;
-  public MealType = MealType;
-
+  @Input() tip!: NutritionTip;
   @Output() btnClick = new EventEmitter<number>();
 
+  public MealType = MealType;
+
   onBtnClick() {
-    
-    this.btnClick.emit(this.tip.id); 
+    this.btnClick.emit(this.tip.id);
   }
 }
