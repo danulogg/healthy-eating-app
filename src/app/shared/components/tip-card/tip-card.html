@@ -1,4 +1,4 @@
-<div class="card" [class.popular-card]="tip.isPopular">
+<div class="card" appHighlight>
   <div class="image-container">
     <img [src]="tip.imageUrl" [alt]="tip.title" class="card-image">
     
@@ -9,16 +9,14 @@
   
   <div class="card-content">
     <h3>{{ tip.title }}</h3>
-    <p class="description">{{ tip.description }}</p>
+    
+    <p class="description">{{ tip.description | truncate:60 }}</p>
 
     <div class="details-row">
-      @switch (tip.mealType) {
-        @case (MealType.Breakfast) { <span class="badge badge-breakfast">☀️ Сніданок</span> }
-        @case (MealType.Lunch) { <span class="badge badge-lunch">🍲 Обід</span> }
-        @case (MealType.Dinner) { <span class="badge badge-dinner">🌙 Вечеря</span> }
-        @case (MealType.Snack) { <span class="badge badge-snack">🍏 Перекус</span> }
-        @default { <span class="badge badge-any">🍽️ Будь-який час</span> }
-      }
+      <span class="badge" [style.backgroundColor]="tip.mealType | mealColor">
+        {{ tip.mealType }}
+      </span>
+
       <span class="date">{{ tip.createdAt | date:'dd.MM.yyyy' }}</span>
     </div>
 

@@ -1,12 +1,22 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common'; 
-import { NutritionTip, MealType } from '../../models/tip.model'; 
+import { NutritionTip, MealType } from '../../models/tip.model';
+import { TruncatePipe } from '../../pipes/truncate-pipe';
+import { MealColorPipe } from '../../pipes/meal-color-pipe'; 
+
+import { HighlightDirective } from '../../directives/highlight'; 
 
 @Component({
   selector: 'health-tip-card',
   standalone: true,
-  imports: [RouterLink, CommonModule], 
+  imports: [
+    RouterLink, 
+    CommonModule, 
+    TruncatePipe, 
+    MealColorPipe, 
+    HighlightDirective
+  ], 
   templateUrl: './tip-card.html',
   styleUrl: './tip-card.css'
 })
