@@ -24,3 +24,9 @@ export interface NutritionTip {
   isPopular: boolean;   
   isAvailable: boolean; 
 }
+
+// ДОДАНО: Інтерфейс для налаштувань фільтрації
+export interface FilterOptions {
+  query: string;
+  mealType: string;
+}

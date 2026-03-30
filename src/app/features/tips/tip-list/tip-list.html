@@ -28,9 +28,11 @@
       </button>
     </div>
 
-    <p class="search-preview">
-      Результатів знайдено: <strong>{{ filteredTips.length }}</strong>
-    </p>
+    @if (tips$ | async; as tips) {
+      <p class="search-preview">
+        Результатів знайдено: <strong>{{ tips.length }}</strong>
+      </p>
+    }
 
     <p class="search-preview">
       Ви шукаєте: 
@@ -40,16 +42,25 @@
     </p>
   </div>
 
-  <div class="cards-grid">
-    @for (tip of filteredTips; track tip.id) {
-      <health-tip-card 
-        [tip]="tip" 
-        (btnClick)="handleCardAction($event)">
-      </health-tip-card>
-    } @empty {
-      <p style="text-align: center; width: 100%;">
-        За вашим запитом нічого не знайдено. Спробуйте інше слово!
-      </p>
-    }
-  </div>
+  @if (tips$ | async; as tips) {
+    
+    <div class="cards-grid">
+      @for (tip of tips; track tip.id) {
+        <health-tip-card 
+          [tip]="tip" 
+          (btnClick)="handleCardAction($event)">
+        </health-tip-card>
+      } @empty {
+        <p style="text-align: center; width: 100%;">
+          За вашим запитом нічого не знайдено. Спробуйте інше слово!
+        </p>
+      }
+    </div>
+
+  } @else {
+    <div style="text-align: center; padding: 3rem; font-size: 1.2rem; color: #666;">
+      <span style="font-size: 2rem;">⏳</span>
+      <p>Завантаження даних...</p>
+    </div>
+  }
 </div>
